@@ -1,0 +1,32 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata: { name: require-resource-limits }
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: check-limits
+      match: { any: [{ resources: { kinds: [Pod] } }] }
+      validate:
+        message: "CPU/memory requests and limits are required (saturation control + cost allocation)."
+        pattern:
+          spec:
+            containers:
+              - resources:
+                  requests: { cpu: "?*", memory: "?*" }
+                  limits: { cpu: "?*", memory: "?*" }
+---
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata: { name: disallow-root-and-latest }
+spec:
+  validationFailureAction: Enforce
+  rules:
+    - name: check-image-and-user
+      match: { any: [{ resources: { kinds: [Pod] } }] }
+      validate:
+        message: "Images must be pinned (no :latest) and containers must not run as root."
+        pattern:
+          spec:
+            containers:
+              - image: "!*:latest"
+                securityContext: { runAsNonRoot: true }
