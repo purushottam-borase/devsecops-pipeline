@@ -1,7 +1,27 @@
 # Example IaC that the Checkov gate protects: encrypted, private-by-default storage.
+data "aws_caller_identity" "current" {}
+
 resource "aws_kms_key" "artifacts" {
   description         = "KMS key for build artifacts bucket"
   enable_key_rotation = true
+}
+
+resource "aws_kms_key_policy" "artifacts" {
+  key_id = aws_kms_key.artifacts.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid    = "EnableIAMUserPermissions"
+        Effect = "Allow"
+        Principal = {
+          AWS = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:root"
+        }
+        Action   = "kms:*"
+        Resource = "*"
+      }
+    ]
+  })
 }
 
 resource "aws_s3_bucket" "artifacts" {
