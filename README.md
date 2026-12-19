@@ -1,5 +1,7 @@
 # DevSecOps Pipeline — Security Gates in CI/CD
 
+![devsecops](https://github.com/purushottam-borase/devsecops-pipeline/actions/workflows/devsecops.yml/badge.svg)
+
 Security as pipeline gates, not a pre-release scramble: IaC scanning (Checkov), image scanning
 (Trivy), SBOM generation (Syft), secret scanning (gitleaks), and Kubernetes policy enforcement
 (Kyverno). Built from PCI-DSS / ISO 27001 production habits.
