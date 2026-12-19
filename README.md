@@ -29,4 +29,4 @@ syft myapp:latest -o spdx-json > sbom.spdx.json
 In regulated environments (PCI-DSS, ISO 27001), auditors ask for evidence. A pipeline that produces
 scan reports + SBOMs on every build turns audit evidence into a by-product of delivery.
 
-— Purushottam Borase · github.com/devopsparth
+— Purushottam Borase · github.com/purushottam-borase
